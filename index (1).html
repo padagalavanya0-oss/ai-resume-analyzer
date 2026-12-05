@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ========================================================= -->
+  <!-- EDIT YOUR PROJECT & TEAM NAME HERE                        -->
+  <!-- ========================================================= -->
+  <title>CareerPulse AI — Smart Resume & Readiness Analyzer</title>
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .step-badge { background: linear-gradient(135deg, #4f46e5, #0ea5e9); }
+ body {
+  background: #f1f5f9;
+  color: #172554;
+  font-family: 'Segoe UI', sans-serif;
+  padding: 25px;
+}
+
+h1 {
+  color: #1d4ed8;
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+h2 {
+  color: #1e3a8a;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 20px 0;
+}
+
+button {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: white;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 8px 0;
+}
+
+button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+textarea, input, select {
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 12px;
+  margin: 8px 0;
+  max-width: 100%;
+}
+
+textarea {
+  width: 100%;
+  min-height: 130px;
+  box-sizing: border-box;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+} </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+
+  <!-- TOP NAVBAR -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl step-badge flex items-center justify-center font-bold text-white text-lg shadow-lg">
+          AI
+        </div>
+        <div>
+          <!-- CHANGE YOUR PROJECT NAME BELOW -->
+          <h1 id="projectTitle" class="text-xl font-bold tracking-tight text-white">CareerPulse AI</h1>
+          <!-- CHANGE YOUR TEAM / CREATOR NAME BELOW -->
+          <p id="teamName" class="text-xs text-slate-400">Built by Team Innovators • Innathon Edition</p>
+        </div>
+      </div>
+
+      <!-- Quick Brand Customizer Button for Live Demo -->
+      <button onclick="customizeBranding()" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-2 rounded-lg text-slate-300 transition">
+        ✏️ Edit Project / Team Name
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-8 space-y-8">
+
+    <!-- STEP 1: RESUME UPLOAD & PARSING INPUT -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Step 1 • Input & Extraction</span>
+          <h2 class="text-xl font-bold text-white mt-1">Resume Upload & Target Career Intent</h2>
+        </div>
+        <button onclick="loadSampleResume()" class="text-xs bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 px-3 py-2 rounded-lg transition">
+          ⚡ Load Sample Resume
+        </button>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-sm text-slate-300 font-medium">Upload Resume (.txt / .md) or Paste Resume Text:</label>
+            <input type="file" id="resumeFile" accept=".txt,.md,.csv,.json" onchange="handleFileUpload(event)"
+              class="text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-sky-400 hover:file:bg-slate-700 cursor-pointer" />
+          </div>
+          <textarea id="resumeText" rows="8" placeholder="Paste full resume content here (Education, Experience, Projects, Clubs, Skills)..."
+            class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-500 focus:outline-none p-4 text-sm text-slate-200 leading-relaxed"></textarea>
+        </div>
+
+        <div class="space-y-4 flex flex-col justify-between bg-slate-950/70 p-4 rounded-xl border border-slate-800/80">
+          <div class="space-y-3">
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-1">Target Job Role</label>
+              <select id="targetRole" class="w-full rounded-lg bg-slate-900 border border-slate-700 p-2.5 text-sm text-white focus:border-sky-500 focus:outline-none">
+                <option value="Full Stack Developer">Full Stack Developer</option>
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="AI / ML Engineer">AI / ML Engineer</option>
+                <option value="Product Manager">Product Manager</option>
+                <option value="UI/UX Designer">UI/UX Designer</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-1">Career Intent / Goal</label>
+              <input id="careerIntent" type="text" value="Seeking a high-impact internship / entry-level role"
+                class="w-full rounded-lg bg-slate-900 border border-slate-700 p-2.5 text-sm text-white focus:border-sky-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <button onclick="analyzeResume()" class="w-full py-3 px-4 rounded-xl step-badge hover:opacity-95 font-semibold text-white shadow-lg transition cursor-pointer">
+            🚀 Run 7-Step Analysis
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS DASHBOARD (HIDDEN UNTIL ANALYZED) -->
+    <div id="resultsDashboard" class="hidden space-y-6">
+
+      <!-- STEP 6 HIGHLIGHT: CAREER READINESS SCORE -->
+      <section class="bg-gradient-to-r from-slate-900 via-indigo-950/50 to-slate-900 border border-indigo-500/30 rounded-2xl p-6 shadow-xl">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Step 6 • Overall Benchmark</span>
+            <h2 class="text-2xl font-bold text-white mt-1">Career Readiness Score</h2>
+            <p id="readinessSummary" class="text-sm text-slate-300 mt-1 max-w-2xl"></p>
+          </div>
+          <div class="flex items-center gap-4 bg-slate-950/90 border border-slate-800 px-6 py-4 rounded-2xl">
+            <div class="text-center">
+              <div id="readinessScore" class="text-4xl font-extrabold text-sky-400">0%</div>
+              <div id="readinessBadge" class="text-xs font-semibold mt-1 px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300">Evaluating</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRID FOR STEPS 1, 2, 3, 5 -->
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <!-- STEP 1 PARSED SUMMARY -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Step 1 • Resume Parsing</span>
+          <h3 class="text-lg font-bold text-white mt-1 mb-3">Extracted Profile & Intent</h3>
+          <div id="parsedDetails" class="space-y-2 text-sm text-slate-300"></div>
+        </section>
+
+        <!-- STEP 2 ERROR & PATTERN VERIFICATION -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Step 2 • Structural Audit</span>
+          <h3 class="text-lg font-bold text-white mt-1 mb-3">Error & Pattern Verification</h3>
+          <ul id="errorChecks" class="space-y-2 text-sm"></ul>
+        </section>
+
+        <!-- STEP 3 HIDDEN TALENT DISCOVERY -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Step 3 • Deep Context Mining</span>
+          <h3 class="text-lg font-bold text-white mt-1 mb-2">Hidden Talent Discovery</h3>
+          <p class="text-xs text-slate-400 mb-3">Overlooked technical & soft skills uncovered from projects, clubs, and activities:</p>
+          <div id="hiddenTalents" class="flex flex-wrap gap-2"></div>
+        </section>
+
+        <!-- STEP 5 OPPORTUNITY GAP ANALYSIS -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">Step 5 • Role Alignment</span>
+          <h3 class="text-lg font-bold text-white mt-1 mb-2">Opportunity Gap Analysis</h3>
+          <p class="text-xs text-slate-400 mb-3">Required skills for <span id="gapRoleLabel" class="text-white font-semibold"></span>:</p>
+          <div class="space-y-3 text-sm">
+            <div>
+              <span class="text-xs text-emerald-400 font-semibold block mb-1">✓ Matched Skills</span>
+              <div id="matchedSkills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div>
+              <span class="text-xs text-rose-400 font-semibold block mb-1">✕ Missing / Recommended Skills</span>
+              <div id="missingSkills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- STEP 4 PRACTICAL SKILL VERIFICATION -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-purple-400">Step 4 • Hands-On Proof</span>
+            <h3 class="text-lg font-bold text-white mt-1">Practical Skill Verification (Mini-Tasks)</h3>
+          </div>
+          <span id="verificationStatus" class="text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-300">0 / 2 Verified</span>
+        </div>
+        <div id="miniTasksContainer" class="grid md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- STEP 7 PERSONALIZED MOCK TEST -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Step 7 • Tailored Interview Prep</span>
+            <h3 class="text-lg font-bold text-white mt-1">Personalized Mock Test</h3>
+          </div>
